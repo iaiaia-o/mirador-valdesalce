@@ -1,0 +1,1518 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Mirador de Valdesalce · Punto Cero</title>
+
+  <meta
+    name="description"
+    content="Mirador de Valdesalce · Punto Cero. Un refugio contemporáneo de silencio y claridad en Torquemada, Palencia."
+  >
+
+  <style>
+    :root {
+      --black: #11110f;
+      --graphite: #262624;
+      --grey: #787873;
+      --light-grey: #e7e6e2;
+      --off-white: #f4f3ef;
+      --white: #fbfaf7;
+      --mineral: #b39a72;
+      --mineral-soft: #d3c3a7;
+      --earth: #8f765b;
+      --line: rgba(17, 17, 15, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--off-white);
+      color: var(--black);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.55;
+      text-rendering: optimizeLegibility;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    .container {
+      width: min(1260px, calc(100% - 72px));
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      margin: 0 0 22px;
+      color: var(--grey);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 400;
+    }
+
+    h1 {
+      max-width: 730px;
+      margin-bottom: 34px;
+      font-size: clamp(4.2rem, 8.8vw, 9.4rem);
+      line-height: 0.86;
+      letter-spacing: -0.07em;
+    }
+
+    h2 {
+      max-width: 850px;
+      margin-bottom: 28px;
+      font-size: clamp(2.9rem, 6vw, 6.6rem);
+      line-height: 0.94;
+      letter-spacing: -0.055em;
+    }
+
+    h3 {
+      margin-bottom: 12px;
+      font-size: clamp(1.7rem, 2.6vw, 2.8rem);
+      line-height: 1;
+    }
+
+    .lead {
+      max-width: 650px;
+      color: var(--graphite);
+      font-size: clamp(1.05rem, 1.6vw, 1.28rem);
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 50px;
+      padding: 0 24px;
+      border: 1px solid var(--black);
+      background: var(--black);
+      color: var(--white);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition:
+        background 180ms ease,
+        color 180ms ease,
+        transform 180ms ease;
+    }
+
+    .button:hover {
+      background: transparent;
+      color: var(--black);
+      transform: translateY(-2px);
+    }
+
+    .button-outline {
+      background: transparent;
+      color: var(--black);
+    }
+
+    .button-outline:hover {
+      background: var(--black);
+      color: var(--white);
+    }
+
+    /* CABECERA */
+
+    .site-header {
+      position: absolute;
+      z-index: 20;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 26px 0;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+    }
+
+    .nav-brand svg {
+      width: 46px;
+      height: 46px;
+      flex: 0 0 auto;
+    }
+
+    .nav-brand span {
+      max-width: 185px;
+      font-size: 0.64rem;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+    }
+
+    /* PORTADA */
+
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 50% 50%;
+      background: var(--off-white);
+    }
+
+    .hero-image {
+      position: relative;
+      min-height: 100vh;
+      background:
+        linear-gradient(
+          180deg,
+          rgba(15, 15, 13, 0.02),
+          rgba(15, 15, 13, 0.22)
+        ),
+        url("cueva-portada.jpg") center / cover no-repeat,
+        #55524c;
+    }
+
+    .hero-image::after {
+      content: "TORQUEMADA · PALENCIA";
+      position: absolute;
+      left: 30px;
+      bottom: 34px;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 0.63rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .hero-content {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 150px clamp(42px, 6vw, 105px) 80px;
+    }
+
+    .hero-inner {
+      width: 100%;
+    }
+
+    .hero-logo {
+      width: min(590px, 100%);
+      margin-bottom: 58px;
+    }
+
+    .hero-logo svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 38px;
+    }
+
+    .hero-note {
+      max-width: 520px;
+      margin-top: 46px;
+      color: var(--grey);
+      font-size: 0.82rem;
+    }
+
+    /* INTRODUCCIÓN */
+
+    .intro {
+      padding: 150px 0;
+      background: var(--white);
+    }
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 0.55fr 1.45fr;
+      gap: 90px;
+      align-items: start;
+    }
+
+    .intro-index {
+      color: var(--grey);
+      font-size: 0.67rem;
+      letter-spacing: 0.16em;
+    }
+
+    .intro-text {
+      max-width: 950px;
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.4rem, 5vw, 5.6rem);
+      line-height: 1.02;
+      letter-spacing: -0.045em;
+    }
+
+    .intro-text em {
+      color: var(--mineral);
+      font-style: normal;
+    }
+
+    /* CAPÍTULO PAISAJE */
+
+    .landscape-chapter {
+      background: var(--light-grey);
+    }
+
+    .landscape-image {
+      position: relative;
+      min-height: 74vh;
+      background:
+        linear-gradient(
+          180deg,
+          rgba(17, 17, 15, 0),
+          rgba(17, 17, 15, 0.12)
+        ),
+        url("paisaje-cerrato.jpg") center / cover no-repeat,
+        #96938d;
+    }
+
+    .image-caption {
+      position: absolute;
+      left: 36px;
+      bottom: 34px;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .landscape-copy {
+      padding: 125px 0 145px;
+    }
+
+    .chapter-grid {
+      display: grid;
+      grid-template-columns: 0.6fr 1.4fr;
+      gap: 90px;
+      align-items: start;
+    }
+
+    .chapter-label {
+      padding-top: 12px;
+      color: var(--grey);
+      font-size: 0.67rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .chapter-text {
+      max-width: 920px;
+    }
+
+    .chapter-text .lead {
+      max-width: 720px;
+    }
+
+    .origin-list {
+      margin-top: 48px;
+      border-top: 1px solid var(--black);
+    }
+
+    .origin-item {
+      display: grid;
+      grid-template-columns: 70px 1fr;
+      gap: 22px;
+      padding: 23px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .origin-item span {
+      color: var(--grey);
+      font-size: 0.68rem;
+      letter-spacing: 0.15em;
+    }
+
+    .origin-item strong {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.2rem;
+      font-weight: 400;
+    }
+
+    /* TRANSICIÓN */
+
+    .transition {
+      padding: 130px 0;
+      background: var(--white);
+    }
+
+    .transition-text {
+      max-width: 980px;
+      margin: 0 auto;
+      text-align: center;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.4rem, 4.7vw, 5.2rem);
+      line-height: 1.02;
+      letter-spacing: -0.045em;
+    }
+
+    .transition-text span {
+      color: var(--mineral);
+    }
+
+    /* CAPÍTULO CUEVAS EXTERIORES */
+
+    .caves-chapter {
+      background: var(--off-white);
+    }
+
+    .caves-image {
+      position: relative;
+      min-height: 74vh;
+      background:
+        linear-gradient(
+          180deg,
+          rgba(17, 17, 15, 0.01),
+          rgba(17, 17, 15, 0.16)
+        ),
+        url("cuevas-exterior.jpg") center / cover no-repeat,
+        #b7aa95;
+    }
+
+    .caves-copy {
+      padding: 125px 0 150px;
+    }
+
+    .caves-history {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      margin-top: 60px;
+      border-top: 1px solid var(--black);
+    }
+
+    .caves-history-item {
+      min-height: 190px;
+      padding: 26px 22px 26px 0;
+      border-right: 1px solid var(--line);
+    }
+
+    .caves-history-item:not(:first-child) {
+      padding-left: 22px;
+    }
+
+    .caves-history-item:last-child {
+      border-right: 0;
+    }
+
+    .caves-history-item span {
+      display: block;
+      margin-bottom: 24px;
+      color: var(--mineral);
+      font-size: 0.67rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+    }
+
+    .caves-history-item strong {
+      display: block;
+      margin-bottom: 10px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.35rem;
+      font-weight: 400;
+    }
+
+    .caves-history-item p {
+      margin-bottom: 0;
+      color: var(--grey);
+      font-size: 0.9rem;
+    }
+
+    /* EXPERIENCIA */
+
+    .experience {
+      padding: 150px 0;
+      background: var(--white);
+    }
+
+    .experience-head {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 90px;
+      margin-bottom: 85px;
+      align-items: end;
+    }
+
+    .experience-head .lead {
+      padding-bottom: 10px;
+    }
+
+    .steps {
+      border-top: 1px solid var(--black);
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 80px 1fr 1fr;
+      gap: 38px;
+      align-items: start;
+      padding: 40px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .step-number {
+      color: var(--mineral);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.45rem;
+    }
+
+    .step-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.8rem, 3vw, 3.2rem);
+      line-height: 1;
+    }
+
+    .step-copy {
+      max-width: 450px;
+      color: var(--grey);
+    }
+
+    /* HORIZONTE */
+
+    .statement {
+      min-height: 760px;
+      display: flex;
+      align-items: center;
+      background:
+        linear-gradient(
+          90deg,
+          rgba(15, 15, 13, 0.86),
+          rgba(15, 15, 13, 0.18)
+        ),
+        url("horizonte-cerrato.jpg") center / cover no-repeat,
+        #373936;
+      color: var(--white);
+    }
+
+    .statement p {
+      max-width: 930px;
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(3.4rem, 7.3vw, 7.7rem);
+      line-height: 0.93;
+      letter-spacing: -0.06em;
+    }
+
+    .statement span {
+      color: var(--mineral-soft);
+    }
+
+    /* CUEVA INTERIOR */
+
+    .interior-chapter {
+      background: var(--black);
+      color: var(--white);
+    }
+
+    .interior-image {
+      position: relative;
+      min-height: 72vh;
+      background:
+        linear-gradient(
+          180deg,
+          rgba(10, 10, 10, 0),
+          rgba(10, 10, 10, 0.25)
+        ),
+        url("cueva-interior.jpg") center / cover no-repeat,
+        #33312e;
+    }
+
+    .interior-copy {
+      padding: 125px 0 145px;
+    }
+
+    .interior-copy .chapter-label,
+    .interior-copy .eyebrow {
+      color: var(--mineral);
+    }
+
+    .interior-copy .lead {
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .definition-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      margin-top: 48px;
+      border-top: 1px solid rgba(255, 255, 255, 0.24);
+    }
+
+    .definition-item {
+      padding: 22px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.2rem;
+    }
+
+    /* DATOS */
+
+    .facts-section {
+      padding: 145px 0;
+      background: var(--off-white);
+    }
+
+    .facts-grid {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 100px;
+    }
+
+    .facts {
+      border-top: 1px solid var(--black);
+    }
+
+    .fact {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 22px;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .fact-label {
+      color: var(--grey);
+      font-size: 0.67rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .fact-value {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.15rem;
+    }
+
+    /* CAPTACIÓN */
+
+    .interest {
+      padding: 150px 0;
+      background: var(--light-grey);
+      text-align: center;
+    }
+
+    .interest h2,
+    .interest .lead {
+      margin-right: auto;
+      margin-left: auto;
+    }
+
+    .form {
+      max-width: 710px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      margin: 46px auto 0;
+    }
+
+    .form input {
+      min-height: 52px;
+      padding: 0 18px;
+      border: 1px solid var(--black);
+      background: transparent;
+      outline: none;
+    }
+
+    .small {
+      max-width: 710px;
+      margin: 16px auto 0;
+      color: var(--grey);
+      font-size: 0.72rem;
+    }
+
+    /* CERRATO POR DENTRO */
+
+    .cerrato-network {
+      padding: 130px 0;
+      background: var(--white);
+      border-top: 1px solid var(--line);
+    }
+
+    .cerrato-network-grid {
+      display: grid;
+      grid-template-columns: 0.75fr 1.25fr;
+      gap: 110px;
+      align-items: center;
+    }
+
+    .cerrato-seal-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .cerrato-seal {
+      width: min(360px, 78vw);
+      filter: grayscale(0.1) contrast(1.04);
+      mix-blend-mode: multiply;
+    }
+
+    .cerrato-network-copy {
+      max-width: 680px;
+    }
+
+    .cerrato-network-copy h2 {
+      max-width: 680px;
+      font-size: clamp(2.8rem, 5vw, 5.4rem);
+    }
+
+    .cerrato-network-copy .lead {
+      max-width: 620px;
+    }
+
+    .cerrato-note {
+      margin-top: 35px;
+      padding-top: 25px;
+      border-top: 1px solid var(--line);
+      color: var(--grey);
+      font-size: 0.86rem;
+    }
+
+    /* PIE */
+
+    footer {
+      padding: 42px 0;
+      border-top: 1px solid var(--line);
+      background: var(--black);
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 30px;
+      font-size: 0.66rem;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    /* TABLET */
+
+    @media (max-width: 980px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-image {
+        min-height: 70vh;
+        order: 2;
+      }
+
+      .hero-content {
+        min-height: auto;
+        padding: 140px 48px 80px;
+      }
+
+      .intro-grid,
+      .chapter-grid,
+      .experience-head,
+      .facts-grid,
+      .cerrato-network-grid {
+        grid-template-columns: 1fr;
+        gap: 44px;
+      }
+
+      .caves-history {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .caves-history-item {
+        border-bottom: 1px solid var(--line);
+      }
+
+      .step {
+        grid-template-columns: 65px 1fr;
+      }
+
+      .step-copy {
+        grid-column: 2;
+      }
+
+      .cerrato-network-copy {
+        text-align: center;
+        margin: 0 auto;
+      }
+
+      .cerrato-network-copy .lead {
+        margin-right: auto;
+        margin-left: auto;
+      }
+    }
+
+    /* MÓVIL */
+
+    @media (max-width: 680px) {
+      .container {
+        width: min(100% - 36px, 1260px);
+      }
+
+      .site-header {
+        position: relative;
+        background: var(--off-white);
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero-content {
+        padding: 65px 22px 70px;
+      }
+
+      .hero-logo {
+        margin-bottom: 42px;
+      }
+
+      .intro,
+      .experience,
+      .facts-section,
+      .interest,
+      .cerrato-network,
+      .transition {
+        padding: 92px 0;
+      }
+
+      .landscape-image,
+      .caves-image,
+      .interior-image {
+        min-height: 56vh;
+      }
+
+      .landscape-copy,
+      .caves-copy,
+      .interior-copy {
+        padding: 85px 0 95px;
+      }
+
+      .caves-history {
+        grid-template-columns: 1fr;
+      }
+
+      .caves-history-item,
+      .caves-history-item:not(:first-child) {
+        min-height: auto;
+        padding: 24px 0;
+        border-right: 0;
+      }
+
+      .step {
+        grid-template-columns: 42px 1fr;
+        gap: 16px;
+      }
+
+      .definition-list {
+        grid-template-columns: 1fr;
+      }
+
+      .fact {
+        grid-template-columns: 1fr;
+        gap: 5px;
+      }
+
+      .form {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+      }
+
+      .cerrato-seal {
+        width: min(280px, 78vw);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="container nav">
+
+      <a class="nav-brand" href="#inicio">
+
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <circle
+            cx="50"
+            cy="50"
+            r="40"
+            fill="none"
+            stroke="#11110f"
+            stroke-width="3"
+            stroke-linecap="round"
+            stroke-dasharray="230 22"
+          />
+
+          <path
+            d="M25 60 C39 54, 57 55, 76 59 C63 66, 47 69, 25 65 Z"
+            fill="#b39a72"
+          />
+        </svg>
+
+        <span>Mirador de Valdesalce · Punto Cero</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#paisaje">Paisaje</a>
+        <a href="#cuevas">Las cuevas</a>
+        <a href="#experiencia">Experiencia</a>
+        <a href="#interes">Contacto</a>
+      </nav>
+
+    </div>
+  </header>
+
+  <main>
+
+    <!-- PORTADA -->
+
+    <section class="hero" id="inicio">
+
+      <div class="hero-image"></div>
+
+      <div class="hero-content">
+        <div class="hero-inner">
+
+          <div class="hero-logo">
+
+            <svg
+              viewBox="0 0 900 480"
+              role="img"
+              aria-label="Mirador de Valdesalce · Punto Cero"
+            >
+              <circle
+                cx="450"
+                cy="105"
+                r="82"
+                fill="none"
+                stroke="#262624"
+                stroke-width="5"
+                stroke-linecap="round"
+                stroke-dasharray="470 30"
+              />
+
+              <path
+                d="M372 122
+                   C410 112, 472 113, 530 122
+                   C492 139, 428 144, 372 133 Z"
+                fill="#b39a72"
+              />
+
+              <text
+                x="450"
+                y="245"
+                text-anchor="middle"
+                font-family="Arial, Helvetica, sans-serif"
+                font-size="39"
+                letter-spacing="8"
+                fill="#262624"
+              >
+                MIRADOR DE VALDESALCE
+              </text>
+
+              <circle
+                cx="450"
+                cy="285"
+                r="6"
+                fill="#b39a72"
+              />
+
+              <text
+                x="450"
+                y="337"
+                text-anchor="middle"
+                font-family="Arial, Helvetica, sans-serif"
+                font-size="30"
+                letter-spacing="14"
+                fill="#262624"
+              >
+                PUNTO CERO
+              </text>
+
+              <text
+                x="450"
+                y="390"
+                text-anchor="middle"
+                font-family="Georgia, 'Times New Roman', serif"
+                font-size="25"
+                fill="#a98f68"
+              >
+                Refugio contemporáneo de silencio y claridad
+              </text>
+
+              <line
+                x1="420"
+                y1="430"
+                x2="480"
+                y2="430"
+                stroke="#b39a72"
+                stroke-width="3"
+              />
+            </svg>
+
+          </div>
+
+          <p class="lead">
+            Un camino, una cueva de yeso y unas horas en las que nada te reclama.
+          </p>
+
+          <div class="hero-actions">
+            <a class="button" href="#experiencia">
+              Descubrir la experiencia
+            </a>
+
+            <a class="button button-outline" href="#interes">
+              Seguir el proyecto
+            </a>
+          </div>
+
+          <p class="hero-note">
+            Proyecto en desarrollo en Torquemada, Palencia.
+          </p>
+
+        </div>
+      </div>
+
+    </section>
+
+    <!-- IDEA -->
+
+    <section class="intro">
+
+      <div class="container intro-grid">
+
+        <div class="intro-index">
+          01 / LA IDEA
+        </div>
+
+        <p class="intro-text">
+          Durante siglos, Valdesalce acogió al caminante.
+          Hoy queremos recibir a quien necesita
+          <em>dejar de estar disponible</em> durante unas horas.
+        </p>
+
+      </div>
+
+    </section>
+
+    <!-- PAISAJE -->
+
+    <section class="landscape-chapter" id="paisaje">
+
+      <div class="landscape-image">
+        <span class="image-caption">
+          Horizonte de El Cerrato · Torquemada
+        </span>
+      </div>
+
+      <div class="landscape-copy">
+
+        <div class="container chapter-grid">
+
+          <div class="chapter-label">
+            02 / EL PAISAJE
+          </div>
+
+          <div class="chapter-text">
+
+            <p class="eyebrow">
+              Nacido en Torquemada
+            </p>
+
+            <h2>
+              El horizonte enseña a mirar lejos.
+            </h2>
+
+            <p class="lead">
+              La amplitud del paisaje, la sobriedad de sus lomas y la limpieza
+              de sus cielos forman parte esencial de la experiencia.
+            </p>
+
+            <p class="lead">
+              Punto Cero no utiliza el territorio como fondo. El paisaje participa:
+              prepara, acompaña y devuelve al caminante al exterior con otra perspectiva.
+            </p>
+
+            <div class="origin-list">
+
+              <div class="origin-item">
+                <span>01</span>
+                <strong>La cueva recoge y protege.</strong>
+              </div>
+
+              <div class="origin-item">
+                <span>02</span>
+                <strong>Valdesalce recuerda la acogida.</strong>
+              </div>
+
+              <div class="origin-item">
+                <span>03</span>
+                <strong>El horizonte devuelve amplitud.</strong>
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- TRANSICIÓN -->
+
+    <section class="transition">
+
+      <div class="container">
+
+        <p class="transition-text">
+          La propuesta une <span>paisaje, memoria y materia</span>.
+          No añade algo ajeno al territorio. Reconoce una capacidad que ya estaba aquí.
+        </p>
+
+      </div>
+
+    </section>
+
+    <!-- CUEVAS EXTERIORES -->
+
+    <section class="caves-chapter" id="cuevas">
+
+      <div class="caves-image">
+        <span class="image-caption">
+          Cuevas excavadas en el yeso · Torquemada
+        </span>
+      </div>
+
+      <div class="caves-copy">
+
+        <div class="container chapter-grid">
+
+          <div class="chapter-label">
+            03 / LA MATERIA
+          </div>
+
+          <div class="chapter-text">
+
+            <p class="eyebrow">
+              Una arquitectura nacida de la tierra
+            </p>
+
+            <h2>
+              La tierra también guarda espacios para proteger.
+            </h2>
+
+            <p class="lead">
+              Estas cavidades forman parte de una manera local de adaptarse al terreno,
+              aprovechar sus cualidades y responder a las necesidades de cada época.
+            </p>
+
+            <p class="lead">
+              Mirador de Valdesalce · Punto Cero propone continuar esa historia:
+              conservar la cueva, intervenir solo lo imprescindible y darle una función
+              contemporánea ligada al descanso y a la atención.
+            </p>
+
+            <div class="caves-history">
+
+              <article class="caves-history-item">
+                <span>ANTES</span>
+                <strong>Conservar</strong>
+                <p>
+                  Espacios capaces de mantener condiciones estables.
+                </p>
+              </article>
+
+              <article class="caves-history-item">
+                <span>DESPUÉS</span>
+                <strong>Extraer</strong>
+                <p>
+                  Yeso, trabajo y aprovechamiento del subsuelo.
+                </p>
+              </article>
+
+              <article class="caves-history-item">
+                <span>TAMBIÉN</span>
+                <strong>Cultivar</strong>
+                <p>
+                  Nuevos usos productivos dentro de la montaña.
+                </p>
+              </article>
+
+              <article class="caves-history-item">
+                <span>AHORA</span>
+                <strong>Proteger la atención</strong>
+                <p>
+                  Un uso contemporáneo, sobrio y respetuoso.
+                </p>
+              </article>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- EXPERIENCIA -->
+
+    <section class="experience" id="experiencia">
+
+      <div class="container">
+
+        <div class="experience-head">
+
+          <div>
+            <p class="eyebrow">
+              La experiencia
+            </p>
+
+            <h2>
+              Un recorrido sencillo.
+              Un tiempo profundamente cuidado.
+            </h2>
+          </div>
+
+          <p class="lead">
+            Diez caminantes, un custodio y dos horas de silencio
+            dentro de una cueva con intervención mínima.
+          </p>
+
+        </div>
+
+        <div class="steps">
+
+          <article class="step">
+            <span class="step-number">01</span>
+            <div class="step-title">Caminar</div>
+            <p class="step-copy">
+              El grupo deja atrás los vehículos y recorre en silencio
+              un camino no asfaltado durante treinta minutos.
+            </p>
+          </article>
+
+          <article class="step">
+            <span class="step-number">02</span>
+            <div class="step-title">Desconectar</div>
+            <p class="step-copy">
+              Cada persona apaga su dispositivo y lo deposita
+              voluntariamente en un contenedor de madera custodiado.
+            </p>
+          </article>
+
+          <article class="step">
+            <span class="step-number">03</span>
+            <div class="step-title">Permanecer</div>
+            <p class="step-copy">
+              Un gong abre dos horas sin pantallas, instrucciones,
+              conversaciones ni obligaciones.
+            </p>
+          </article>
+
+          <article class="step">
+            <span class="step-number">04</span>
+            <div class="step-title">Volver a mirar</div>
+            <p class="step-copy">
+              El segundo gong abre el regreso hacia el paisaje
+              y una infusión compartida frente al horizonte.
+            </p>
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- HORIZONTE -->
+
+    <section class="statement">
+
+      <div class="container">
+
+        <p>
+          La cueva recoge.<br>
+          <span>El horizonte devuelve.</span>
+        </p>
+
+      </div>
+
+    </section>
+
+    <!-- CUEVA INTERIOR -->
+
+    <section class="interior-chapter">
+
+      <div class="interior-image">
+        <span class="image-caption">
+          Interior de la cueva · Espacio de permanencia
+        </span>
+      </div>
+
+      <div class="interior-copy">
+
+        <div class="container chapter-grid">
+
+          <div class="chapter-label">
+            04 / EL REFUGIO
+          </div>
+
+          <div class="chapter-text">
+
+            <p class="eyebrow">
+              Neutral por decisión
+            </p>
+
+            <h2>
+              Entrar no significa aislarse.
+            </h2>
+
+            <p class="lead">
+              Significa suspender por un momento aquello que reclama desde fuera.
+              El caminante permanece consigo mismo, pero no está solo:
+              un custodio cuida el espacio durante toda la experiencia.
+            </p>
+
+            <p class="lead">
+              No es necesario saber meditar ni explicar por qué se viene.
+              El lugar crea las condiciones. Cada persona vive su propio tiempo.
+            </p>
+
+            <div class="definition-list">
+              <div class="definition-item">Sin doctrina</div>
+              <div class="definition-item">Sin evaluación</div>
+              <div class="definition-item">Sin pantallas</div>
+              <div class="definition-item">Sin exposición emocional</div>
+              <div class="definition-item">Sin música ambiental</div>
+              <div class="definition-item">Sin promesas médicas</div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- DATOS -->
+
+    <section class="facts-section">
+
+      <div class="container facts-grid">
+
+        <div>
+          <p class="eyebrow">
+            Un primer adelanto
+          </p>
+
+          <h2>
+            Breve, íntima y difícil de reproducir.
+          </h2>
+
+          <p class="lead">
+            Punto Cero no busca llenar el tiempo. Busca protegerlo.
+          </p>
+        </div>
+
+        <div class="facts">
+
+          <div class="fact">
+            <span class="fact-label">Grupo</span>
+            <span class="fact-value">Máximo 10 caminantes</span>
+          </div>
+
+          <div class="fact">
+            <span class="fact-label">Duración</span>
+            <span class="fact-value">Aproximadamente 3 horas y media</span>
+          </div>
+
+          <div class="fact">
+            <span class="fact-label">Silencio</span>
+            <span class="fact-value">2 horas dentro de la cueva</span>
+          </div>
+
+          <div class="fact">
+            <span class="fact-label">Acceso</span>
+            <span class="fact-value">30 minutos a pie</span>
+          </div>
+
+          <div class="fact">
+            <span class="fact-label">Presencia</span>
+            <span class="fact-value">Un custodio durante toda la experiencia</span>
+          </div>
+
+          <div class="fact">
+            <span class="fact-label">Memoria</span>
+            <span class="fact-value">Un fragmento natural de yeso</span>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- CONTACTO -->
+
+    <section class="interest" id="interes">
+
+      <div class="container">
+
+        <p class="eyebrow">
+          Proyecto en desarrollo
+        </p>
+
+        <h2>
+          Estamos preparando el camino.
+        </h2>
+
+        <p class="lead">
+          Recibe información sobre el piloto, las primeras sesiones
+          y las posibilidades de colaboración.
+        </p>
+
+        <form class="form" action="#" method="post">
+
+          <input
+            type="email"
+            name="email"
+            placeholder="Tu correo electrónico"
+            aria-label="Correo electrónico"
+            required
+          >
+
+          <button class="button" type="submit">
+            Quiero saber más
+          </button>
+
+        </form>
+
+        <p class="small">
+          También puedes escribir a contacto@miradordevaldesalce.es
+        </p>
+
+      </div>
+
+    </section>
+
+    <!-- CERRATO POR DENTRO -->
+
+    <section class="cerrato-network">
+
+      <div class="container cerrato-network-grid">
+
+        <div class="cerrato-seal-wrap">
+
+          <img
+            src="sello-cerrato-por-dentro.png"
+            alt="Sello Cerrato por Dentro"
+            class="cerrato-seal"
+          >
+
+        </div>
+
+        <div class="cerrato-network-copy">
+
+          <p class="eyebrow">
+            Un proyecto Cerrato por Dentro
+          </p>
+
+          <h2>
+            Un primer paso dentro de una visión compartida.
+          </h2>
+
+          <p class="lead">
+            Mirador de Valdesalce · Punto Cero es el primer proyecto
+            demostrador de Cerrato por Dentro: una estrategia que busca
+            transformar los elementos identitarios de los pueblos del Cerrato
+            en experiencias, actividad y nuevas oportunidades de futuro.
+          </p>
+
+          <p class="cerrato-note">
+            Cada pueblo desarrollará su propio proyecto, su propia voz y su
+            propia experiencia. Lo que se comparte no es una fórmula cerrada,
+            sino una manera de descubrir y activar el territorio desde dentro.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer>
+
+    <div class="container footer-inner">
+      <span>Mirador de Valdesalce · Punto Cero</span>
+      <span>Torquemada · Palencia</span>
+      <span>Un proyecto Cerrato por Dentro</span>
+    </div>
+
+  </footer>
+
+</body>
+</html>
